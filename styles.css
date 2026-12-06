@@ -1319,3 +1319,85 @@
 .pdf-ink-scroll.pdf-ink-over-link .pdf-ink-ink {
 	cursor: pointer;
 }
+
+/* ---- scratch ink on Markdown notes -------------------------------------- */
+
+/*
+ * The layer sits at the scroller's content origin and scrolls with the text.
+ * No z-index, transform or opacity on it: any of those would isolate the
+ * highlighter's blend from the words it is meant to sit behind.
+ */
+.pdf-ink-scratch {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: var(--pdf-ink-scratch-height, 100%);
+	pointer-events: none;
+}
+
+/* While drawing it takes the pencil and the mouse; fingers still scroll. */
+.pdf-ink-scratch.is-drawing {
+	pointer-events: auto;
+	touch-action: pan-x pan-y;
+	cursor: crosshair;
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+}
+
+.pdf-ink-scratch svg {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	pointer-events: none;
+}
+
+/* Multiply on light notes, screen on dark: the text under a wash stays crisp. */
+.pdf-ink-scratch-highlights {
+	opacity: 0.4;
+	mix-blend-mode: multiply;
+}
+
+.theme-dark .pdf-ink-scratch-highlights {
+	opacity: 0.55;
+	mix-blend-mode: screen;
+}
+
+.pdf-ink-scratch-view {
+	position: relative;
+}
+
+.pdf-ink-scratch-toolbar {
+	position: absolute;
+	top: var(--size-4-2);
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: var(--layer-popover);
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-3);
+	padding: var(--size-4-1) var(--size-4-2);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-l);
+	background-color: var(--background-primary);
+	box-shadow: var(--shadow-s);
+}
+
+.pdf-ink-scratch-toolbar-group {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-1);
+}
+
+/* A highlighter swatch reads as a wash: a rounded bar rather than a dot. */
+.pdf-ink-scratch-swatch.is-highlighter .pdf-ink-swatch-fill {
+	opacity: 0.75;
+}
+
+.pdf-ink-scratch-toolbar .pdf-ink-scratch-done {
+	color: var(--interactive-accent);
+}

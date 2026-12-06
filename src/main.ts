@@ -23,6 +23,7 @@ import { createPdf } from './utils/create-pdf';
 import { DefaultPdfViewer } from './utils/default-viewer';
 import { InkLinkIndex } from './links/ink-link-index';
 import { AnnotationStore } from './pdf/annotation-store';
+import { ScratchNotes } from './ui/scratch-notes';
 
 export default class PdfInkPlugin extends Plugin {
 	settings: PdfInkSettings = DEFAULT_SETTINGS;
@@ -33,6 +34,8 @@ export default class PdfInkPlugin extends Plugin {
 		() => this.settings.inkLinksInGraph,
 		(sourcePath, rewrite) => this.rewriteLinks(sourcePath, rewrite),
 	);
+	/** Temporary highlights over Markdown notes, kept only in memory. */
+	private readonly scratch = new ScratchNotes(this);
 	/** Whether the link index was on at the last save, so a change starts or clears it. */
 	private linksEnabled = DEFAULT_SETTINGS.inkLinksInGraph;
 
@@ -109,6 +112,7 @@ export default class PdfInkPlugin extends Plugin {
 		this.registerHoverLinkSource(INK_LINK_HOVER_SOURCE, { display: 'PDF Ink', defaultMod: true });
 
 		registerCommands(this, this.boards);
+		this.scratch.register();
 		registerFileMenu(this);
 		// Vault-wide, so a PDF renamed while closed does not orphan its sidecar.
 		registerSidecarEvents(this);

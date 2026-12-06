@@ -287,6 +287,22 @@ PageTemplate = "blank" | "lined" | "lined7.5" | "lined10" | "grid5" | "dot"
 - Highlighter blend comes from the paper's luminance (multiply on light, screen on
   dark), never from the theme's name.
 
+## Scratch ink on Markdown notes
+- Memory only: never written to the vault, the plugin folder or the adapter. A
+  note's ink is dropped when its tab shows another file or closes, and on unload.
+- One layer per scrolling container (src/ui/scratch-layer.ts): the reading view's
+  `.markdown-preview-view`, or the editor's `cm.scrollDOM`. Reading and editing
+  each keep their own ink, since their layouts differ.
+- Strokes are CSS px relative to an anchor, never absolute: in reading view the
+  rendered section element under the stroke's centre (hidden while it is out of
+  the DOM); in editing, the start of its line block, mapped through every change
+  and placed from CodeMirror's height map (src/ui/scratch-surfaces.ts).
+- The layer root has no z-index, transform or opacity: any of them would isolate
+  the highlighter's blend (multiply, or screen under `.theme-dark`).
+- While drawing, the pencil and the mouse draw and fingers scroll; stylus touches
+  are refused to the scroller, and every touch is while a stroke is in flight.
+- Every change is one undo step: a stroke, one eraser sweep, or a whole clear.
+
 ## Workflow
 - Small commits per feature. Run `npm run build` and fix all type errors before finishing.
 - Pure geometry and serialization logic goes in `src/core/` with unit tests (vitest).

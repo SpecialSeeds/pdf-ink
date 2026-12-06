@@ -83,6 +83,23 @@ folder beside it.
 > Turn on **Sync all other types** under **Settings → Sync → Selective sync**, or notebooks
 > will stay on the device that made them.
 
+## Scratch ink on notes
+
+For marking up a Markdown note while you read it: highlight a line, circle a word,
+then let it go. Tap the **highlighter** button in a note's header (or run **Scratch
+highlighter on this note**) and draw over the note with the pencil or the mouse.
+Fingers still scroll. A bar at the top has four highlighter colours, a red pen, an
+eraser, undo, clear, and **Done**, which stops drawing and leaves the ink showing.
+
+- Highlights sit behind the text, so the words stay crisp, in light and dark themes.
+- A highlighter sweep along a line of text straightens into one clean bar.
+- Ink stays with the text it was drawn on as the note scrolls, as maths and pictures
+  render, and as you type above it. Reading view and editing view each keep their own.
+- The stylus eraser (the Pencil's eraser button, or a pen's eraser end) erases.
+
+Scratch ink is **never saved**. Nothing is written to the note or anywhere else, and
+it is gone as soon as the tab shows another file or closes, or Obsidian quits.
+
 ## Light and dark pages
 
 The sun button in the top bar switches notebook and added pages between **light** and

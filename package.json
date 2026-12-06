@@ -23,6 +23,7 @@
 		"url": "git+https://github.com/specialseeds/pdf-ink.git"
 	},
 	"devDependencies": {
+		"@codemirror/view": "^6.38.6",
 		"@eslint/js": "^9.39.4",
 		"@pdf-lib/fontkit": "^1.1.1",
 		"@types/node": "^22.15.17",
